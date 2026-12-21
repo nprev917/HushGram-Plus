@@ -1,7 +1,7 @@
 import org.gradle.api.artifacts.repositories.MavenArtifactRepository
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 
-rootProject.name = "hushtelegram"
+rootProject.name = "hushgram-plus"
 
 pluginManagement {
     val allowLocalPlugins = providers.gradleProperty("allowMavenLocal")

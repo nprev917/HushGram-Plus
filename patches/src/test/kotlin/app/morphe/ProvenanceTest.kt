@@ -213,15 +213,15 @@ class ProvenanceTest {
 
     private companion object {
         /** This repository, which a changed file may name beside where it came from. */
-        val OWN_REPOSITORY = setOf("sysadmindoc/hushtelegram")
+        val OWN_REPOSITORY = setOf("sysadmindoc/hushtelegram", "nprev917/hushgram-plus")
         /**
          * A repository link on either host, however it's written: http or https, with or without
          * www., the host in any case. Only the https lower-case form was read once, so the same
          * repository written any other way wasn't seen at all.
          */
-        val REPOSITORY_URL = Regex("""(?i)https?://(?:www\.)?(?:github|gitlab)\.com/([\w.-]+/[\w.-]+)""")
+        val REPOSITORY_URL = Regex("""(?i)https?://(?:www\.)?(?:(?:github|gitlab)\.com|codeberg\.org)/([\w.-]+/[\w.-]+)""")
         /** The source a "Forked from" line names, as a link on its line or the next, or as owner/name. */
-        val FORKED_FROM = Regex("""(?i)forked from:?[\s*]*(?:https?://(?:www\.)?(?:github|gitlab)\.com/)?([\w.-]+/[\w.-]+)""")
+        val FORKED_FROM = Regex("""(?i)forked from:?[\s*]*(?:https?://(?:www\.)?(?:(?:github|gitlab)\.com|codeberg\.org)/)?([\w.-]+/[\w.-]+)""")
         /**
          * A header line saying the file came from somewhere, however it's worded and whatever
          * follows it: prose, a colon, or a link on the next line. "Built on" isn't one: it's how a

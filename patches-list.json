@@ -843,6 +843,16 @@
       "options": []
     },
     {
+      "name": "Clean App Packaging",
+      "description": "Removes build metadata, duplicate licenses, and root junk. It isn't selected by default.",
+      "category": "Fixes",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": null,
+      "compatibility": [],
+      "options": []
+    },
+    {
       "name": "Disable analytics",
       "description": "Stops Telegram from reporting how you use the app, like how long you read channel posts and what you tap on Premium screens, and keeps the camera from reporting your phone's maker and model. Messages, calls and notifications work as before. On by default. Turn it off in HushTelegram settings > Privacy, where Receive only mode, Power off accounts, Instant lock, Don't notify contacts and Duress passcode also live, all off by default.",
       "category": "Privacy",
@@ -4724,6 +4734,26 @@
       "options": []
     },
     {
+      "name": "Remove Extra Languages (Universal)",
+      "description": "Deletes translation folders for languages you do not keep. It isn't selected by default.",
+      "category": "Fixes",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": null,
+      "compatibility": [],
+      "options": [
+        {
+          "key": "locales",
+          "title": "Languages to keep",
+          "description": "Comma-separated language codes to preserve (e.g. 'en, es, pt, fr, de'). English fallback is always retained.",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "en",
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Repair Firebase push registration",
       "description": "Tries to help a patched Telegram sign up for push notifications, by giving Google's Firebase service Telegram's original certificate. If Telegram's server still turns the sign-up down, as it does with your own API ID, it turns on Telegram's own Keep-Alive Service and Background Connection instead, unless you've set either one yourself. While Keep-Alive Service is on, it runs with a quiet notification so Android doesn't stop it in the background. On by default, except for a root mount, which keeps Telegram's own certificate. Turn it off in HushTelegram settings > Notifications.",
       "category": "Fixes",
@@ -5037,6 +5067,54 @@
       "options": []
     },
     {
+      "name": "Shrink PNG Images",
+      "description": "Losslessly recompresses PNG images to save space. It isn't selected by default.",
+      "category": "Fixes",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": null,
+      "compatibility": [],
+      "options": []
+    },
+    {
+      "name": "Shrink WebP Images",
+      "description": "Strips hidden EXIF, XMP, and color-profile metadata from WebP images. It isn't selected by default.",
+      "category": "Fixes",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": null,
+      "compatibility": [],
+      "options": [
+        {
+          "key": "stripExif",
+          "title": "Camera data",
+          "description": "Removes camera parameters, geolocation, and creator metadata.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "stripXmp",
+          "title": "Editing history",
+          "description": "Removes Adobe XMP metadata from WebP images.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "stripIcc",
+          "title": "Color profiles",
+          "description": "Removes color profiles (may affect wide-gamut displays).",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Silence people outside your contacts",
       "description": "Shows notifications from people who aren't in your contacts without sound or vibration. Bots, reminders and login codes keep their sound. Starts off. Turn it on in HushTelegram settings > Notifications.",
       "category": "Notifications",
@@ -5191,6 +5269,179 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Strip Sensitive Permissions (Universal)",
+      "description": "Removes the privacy and hardware permissions you select. It isn't selected by default.",
+      "category": "Privacy",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": null,
+      "compatibility": [],
+      "options": [
+        {
+          "key": "stripNotifications",
+          "title": "Notifications",
+          "description": "Removes notification permissions (Android 13+).",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "stripCamera",
+          "title": "Camera",
+          "description": "Removes camera access permissions.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "stripMicrophone",
+          "title": "Microphone",
+          "description": "Removes audio recording and microphone permissions.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "stripMediaAndStorage",
+          "title": "Photos & files",
+          "description": "Removes photo, video, and storage access permissions.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "stripLocation",
+          "title": "Location",
+          "description": "Removes fine, coarse, and background location permissions.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "stripContacts",
+          "title": "Contacts",
+          "description": "Removes contacts and account reading permissions.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "stripCalendar",
+          "title": "Calendar",
+          "description": "Removes calendar reading and writing permissions.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "stripNearbyDevices",
+          "title": "Nearby devices",
+          "description": "Removes Bluetooth scanning and nearby device permissions.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "stripSensors",
+          "title": "Body sensors",
+          "description": "Removes body sensor and activity recognition permissions.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "stripInstalledApps",
+          "title": "Installed apps",
+          "description": "Hides other installed apps from this app (QUERY_ALL_PACKAGES).",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "stripPhone",
+          "title": "Phone",
+          "description": "Removes phone calls, call log, and phone state permissions.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "stripSms",
+          "title": "SMS",
+          "description": "Removes SMS and MMS sending, receiving, and reading permissions.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "stripOverlay",
+          "title": "Display over other apps",
+          "description": "Removes the permission that lets the app draw over other apps.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "stripInstallPackages",
+          "title": "Install apps",
+          "description": "Removes the permission that lets the app install other apps.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "stripUsageAccess",
+          "title": "Usage access",
+          "description": "Removes access to the app usage history.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "stripExactAlarms",
+          "title": "Exact alarms",
+          "description": "Removes permission to schedule exact alarms and reminders.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "stripFinancialSms",
+          "title": "Financial SMS",
+          "description": "Removes access to financial transaction messages.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "stripBatteryExemption",
+          "title": "Battery optimization",
+          "description": "Removes the request to be excluded from battery optimization.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Strip link tracking",
@@ -5896,6 +6147,60 @@
       "options": []
     },
     {
+      "name": "Unlock Premium",
+      "description": "Unlocks Telegram 13.4.6 local Premium entitlement gates and available Premium conveniences.",
+      "category": "Settings",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "org.telegram.messenger": [
+          "13.4.6"
+        ],
+        "org.telegram.messenger.web": [
+          "13.4.6"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Telegram",
+          "packageName": "org.telegram.messenger",
+          "description": null,
+          "appIconColor": 2796526,
+          "signatures": [
+            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
+          ],
+          "targets": [
+            {
+              "version": "13.4.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 74211
+              }
+            }
+          ]
+        },
+        {
+          "name": "Telegram (telegram.org)",
+          "packageName": "org.telegram.messenger.web",
+          "description": null,
+          "appIconColor": 2796526,
+          "signatures": [
+            "49c1522548ebacd46ce322b6fd47f6092bb745d0f88082145caf35e14dcc38e1"
+          ],
+          "targets": [
+            {
+              "version": "13.4.6",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 74219
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Use normal paste",
       "description": "Pastes text exactly as you copied it, without Telegram adding formatting, tables or code styling. A second switch, Mention by ID, turns @ and a user ID typed in the message box into a real mention of people the app has already seen. Both start off. Turn them on in HushTelegram settings > Conversations.",
       "category": "Writing",
@@ -6307,6 +6612,44 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Zero Tracking Libraries",
+      "description": "Zeroes tracking, crash-reporting, and profiler native libraries in place. It isn't selected by default.",
+      "category": "Privacy",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": null,
+      "compatibility": [],
+      "options": [
+        {
+          "key": "trimCrashReporters",
+          "title": "Crash reporters",
+          "description": "Zeroes native crash reporting libraries in place.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "trimDebugProfilers",
+          "title": "Debuggers",
+          "description": "Zeroes debug memory and profiling libraries in place.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "trimBandwidthSharing",
+          "title": "Bandwidth-sharing SDKs",
+          "description": "Zeroes the Honeygain bandwidth monetization native library in place.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        }
+      ]
     }
   ]
 }

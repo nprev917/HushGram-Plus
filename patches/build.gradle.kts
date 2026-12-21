@@ -762,12 +762,12 @@ group = "app.morphe"
 
 patches {
     about {
-        name = "HushTelegram"
-        description = "HushTelegram patches for Telegram, built for Morphe. No sponsored messages, search ads or video ads, no read time or Premium screen reports, and no update prompts that a patched build can't install."
-        source = "https://github.com/SysAdminDoc/HushTelegram"
-        author = "SysAdminDoc"
-        contact = "https://github.com/SysAdminDoc/HushTelegram/issues"
-        website = "https://github.com/SysAdminDoc/HushTelegram"
+        name = "HushGram-Plus"
+        description = "HushGram-Plus: a personal fork of HushTelegram's patches for Telegram, built for Morphe, plus Unlock Premium and six universal cleanup and privacy patches. No sponsored messages, search ads or video ads, no read time or Premium screen reports, and no update prompts that a patched build can't install."
+        source = "https://github.com/nprev917/HushGram-Plus"
+        author = "nprev917"
+        contact = "https://github.com/nprev917/HushGram-Plus/issues"
+        website = "https://github.com/nprev917/HushGram-Plus"
         license = "GNU General Public License v3.0, with additional GPL section 7 requirements"
     }
 }

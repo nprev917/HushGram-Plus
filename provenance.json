@@ -618,6 +618,36 @@
       "via": [],
       "license": "GPL-3.0-only",
       "changes": "Written for HushTelegram (#142): a reader that applies the ClearURLs rule list to one link, redirect unwrapping included, the hook that cleans the links in a message as it is sent, and the checks a rules file picked from the phone passes before its patterns run."
+    },
+    {
+      "paths": [
+        "patches/src/main/kotlin/app/morphe/patches/telegram/premium/TelegramPremiumPatch.kt",
+        "patches/src/main/kotlin/app/morphe/patches/telegram/premium/TelegramPremiumFingerprints.kt"
+      ],
+      "origin": "ported",
+      "upstream": "https://github.com/rahul9999xda/morphe-patches",
+      "commit": "1c978d72b6c61135cb6de11b9981f50a3dd8ad30",
+      "via": [],
+      "license": "GPL-3.0-only",
+      "changes": "Unlock Premium and the six Telegram 13.4.6 fingerprints it uses, moved to app.morphe.patches.telegram.premium, declared with bytecodePatch, given HushGram-Plus's Settings category and HushTelegram's Telegram 13.4.6 compatibilities for Google Play and telegram.org, and no longer depending on rahul9999xda's signature spoofing chain."
+    },
+    {
+      "paths": [
+        "patches/src/main/kotlin/app/morphe/patches/universal/ApkJunkCleanerPatch.kt",
+        "patches/src/main/kotlin/app/morphe/patches/universal/LocaleResourceSlimmerPatch.kt",
+        "patches/src/main/kotlin/app/morphe/patches/universal/PngOptimizerPatch.kt",
+        "patches/src/main/kotlin/app/morphe/patches/universal/UniversalWebpOptimizerPatch.kt",
+        "patches/src/main/kotlin/app/morphe/patches/universal/UniversalNativeBinaryTrimmerPatch.kt",
+        "patches/src/main/kotlin/app/morphe/patches/universal/UniversalPrivacyPermissionsPatch.kt",
+        "patches/src/main/kotlin/app/morphe/patches/shared/LocaleUtils.kt",
+        "patches/src/main/kotlin/app/morphe/patches/shared/ManifestXml.kt"
+      ],
+      "origin": "ported",
+      "upstream": "https://codeberg.org/kveld9/kveld-morphe-patches",
+      "commit": "24401dc1197ccbce19648512984e4f90df2fb53b",
+      "via": [],
+      "license": "GPL-3.0-only",
+      "changes": "Six universal patches (Clean App Packaging, Remove Extra Languages, Shrink PNG Images, Shrink WebP Images, Zero Tracking Libraries, Strip Sensitive Permissions) and the two helpers they use, copied with their packages kept; the six patches were given a HushGram-Plus category and the note that they aren't selected by default."
     }
   ]
 }

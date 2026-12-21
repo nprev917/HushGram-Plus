@@ -29,6 +29,18 @@ class DefaultSelectionPolicyTest {
             "with the defaults never needs.",
         "Black and white launch logo" to "It adds a logo and a launch theme to Telegram's resources, so Morphe has to " +
             "rebuild them, which a patch with the defaults never needs. AMOLED black's switch still decides whether it shows.",
+        "Clean App Packaging" to "It deletes files from the APK while it is patched, which can't be undone without " +
+            "patching again, so it is only applied when it is picked in Expert mode.",
+        "Remove Extra Languages (Universal)" to "It deletes translation resources for languages its option doesn't keep, " +
+            "which can't be undone without patching again, so it is only applied when it is picked in Expert mode.",
+        "Shrink PNG Images" to "It recompresses the APK's PNG images while it is patched, which changes files " +
+            "a patch with the defaults never touches, so it is only applied when it is picked in Expert mode.",
+        "Shrink WebP Images" to "It strips metadata from the APK's WebP images while it is patched, which changes files " +
+            "a patch with the defaults never touches, so it is only applied when it is picked in Expert mode.",
+        "Zero Tracking Libraries" to "It empties native libraries in place, which can stop Telegram from starting if it " +
+            "still loads one, so it is only applied when it is picked in Expert mode.",
+        "Strip Sensitive Permissions (Universal)" to "It removes permissions from the manifest, and removing one Telegram " +
+            "needs breaks the feature that uses it, so it is only applied when it is picked in Expert mode.",
     )
 
     private fun shippedPatches() = run {

@@ -1,3 +1,23 @@
+HushGram-Plus NOTICE
+====================
+
+HushGram-Plus is a personal fork of HushTelegram. It keeps every HushTelegram
+patch and adds Unlock Premium from rahul9999xda/morphe-patches and six universal
+patches from kveld9/kveld-morphe-patches. It is not submitted to any patch
+directory. All three projects are licensed under the GNU General Public License
+v3.0, and the Morphe Section 7 notices carried below apply to HushGram-Plus too.
+
+  HushGram-Plus               https://github.com/nprev917/HushGram-Plus
+  HushTelegram                https://github.com/SysAdminDoc/HushTelegram
+  morphe-patches (rahul9999xda) https://github.com/rahul9999xda/morphe-patches
+  kveld-morphe-patches        https://codeberg.org/kveld9/kveld-morphe-patches
+
+The files taken from those two projects keep a "Forked from" header naming the
+repository and the commit they came from, and provenance.json records them.
+
+The HushTelegram notice follows unchanged.
+
+
 HushTelegram NOTICE
 ===================
 

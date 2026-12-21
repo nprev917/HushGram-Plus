@@ -18,13 +18,15 @@
   <sub><em>If HushTelegram makes Telegram better for you, a coffee helps me keep testing patches and maintaining them as Telegram changes.</em></sub>
 </p>
 
-# <img src="assets/icon.png" width="36" alt=""> HushTelegram
+# <img src="assets/icon.png" width="36" alt=""> HushGram-Plus
+
+HushGram-Plus is a personal fork of [HushTelegram](https://github.com/SysAdminDoc/HushTelegram) v0.0.29 at [nprev917/HushGram-Plus](https://github.com/nprev917/HushGram-Plus). It keeps all 81 HushTelegram patches and adds seven more: **Unlock Premium** from [rahul9999xda/morphe-patches](https://github.com/rahul9999xda/morphe-patches) (`1c978d7`), and six universal patches from [kveld9/kveld-morphe-patches](https://codeberg.org/kveld9/kveld-morphe-patches) (`24401dc`): Clean App Packaging, Remove Extra Languages (Universal), Shrink PNG Images, Shrink WebP Images, Zero Tracking Libraries and Strip Sensitive Permissions (Universal). That makes 88 patches. It is kept for personal use and isn't listed in any patch directory. The HushTelegram README follows.
 
 HushTelegram is a set of [Morphe](https://morphe.software) patches for Telegram on Android. It takes the sponsored messages and search ads out of Telegram and keeps the app's usage reports on your phone. Everything else is a switch in its own settings screen, so you can hide Stories and the Premium upsells, keep messages other people delete, translate a whole chat, get notifications through UnifiedPush, go AMOLED black and plenty more. It doesn't give away paid Premium features. The switches that save, screenshot or keep what a chat doesn't allow (view-once media and secret chats included) all start off.
 
-The latest release is [v0.0.29](https://github.com/SysAdminDoc/HushTelegram/releases/tag/v0.0.29), with 81 patches for Telegram 13.4.6 from Google Play and telegram.org. It needs Morphe Manager 2.11.0 or newer. What changed in each version is in the [changelog](CHANGELOG.md).
+HushGram-Plus is based on HushTelegram [v0.0.29](https://github.com/SysAdminDoc/HushTelegram/releases/tag/v0.0.29), which has 81 patches for Telegram 13.4.6 from Google Play and telegram.org. It needs Morphe Manager 2.11.0 or newer. What changed in each version is in the [changelog](CHANGELOG.md).
 
-**[Add HushTelegram to Morphe Manager](https://morphe.software/add-source?github=SysAdminDoc%2FHushTelegram)** | [Download a release](https://github.com/SysAdminDoc/HushTelegram/releases/latest) | [Browse the patches](#patches)
+**[Download a HushGram-Plus release](https://github.com/nprev917/HushGram-Plus/releases/latest)** | [Browse the patches](#patches)
 
 > [!IMPORTANT]
 > Back up your signing key right after your first patch. Android only installs an update over your patched Telegram when it carries the same key. In Morphe Manager open **Settings > System > Import & export > Signing key** and tap **Export**, then keep `Morphe.keystore` private, since anyone who has it can sign an APK your phone will accept. On a new phone, import it before you patch anything.
@@ -32,10 +34,10 @@ The latest release is [v0.0.29](https://github.com/SysAdminDoc/HushTelegram/rele
 ## Install
 
 1. Install [Morphe Manager](https://github.com/MorpheApp/morphe-manager) 2.11.0 or newer.
-2. Open the [add-source link](https://morphe.software/add-source?github=SysAdminDoc%2FHushTelegram) on your phone to add HushTelegram as a patch source.
+2. Download the `.mpp` file from the [HushGram-Plus releases](https://github.com/nprev917/HushGram-Plus/releases) and load it in Morphe Manager as a local patch bundle (the patches screen's option to add patches from storage). Don't add it as a remote source if you want to keep it personal.
 3. Get Telegram 13.4.6 from [Google Play](https://play.google.com/store/apps/details?id=org.telegram.messenger) (version code 74211), or from telegram.org's [Download button](https://telegram.org/android) (version code 74219). [APKMirror](https://www.apkmirror.com/apk/telegram-fz-llc/telegram/) carries the Google Play build too. telegram.org always hands out its newest build, so once it moves past 13.4.6, Telegram's own [Telegram APKs for Android](https://t.me/TAndroidAPK) channel still has this one. Check the [checksum](#supported-telegram-builds) before you patch.
 4. Pick the file in Morphe Manager, keep the default selection and patch. It has every patch that comes with a switch.
-5. Four patches start unselected: Use registered Telegram API credentials, Use registered Maps API key, HushTelegram icon and name, and Black and white launch logo. To add one, turn on **Settings > Advanced > Expert mode** in Morphe Manager and fill in its options before you patch.
+5. Ten patches start unselected: the six universal patches added by HushGram-Plus, and Use registered Telegram API credentials, Use registered Maps API key, HushTelegram icon and name, and Black and white launch logo. To add one, turn on **Settings > Advanced > Expert mode** in Morphe Manager and fill in its options before you patch.
 
 When you sign in, Telegram often turns down the API ID that ships with a patched build, so no code arrives and you see `API_ID_PUBLISHED_FLOOD`. Other patched Telegram builds run into it too. The one-time fix is to register a free app at my.telegram.org and patch with Use registered Telegram API credentials, and [Your Telegram account](#your-telegram-account) walks through it.
 
@@ -53,7 +55,7 @@ Tap a section to open its switches in place. The **Pause** button at the top tur
 
 ## Patches
 
-The current release has 81 patches. Each description is the one Morphe Manager shows, and it says which page of HushTelegram settings holds the switch and whether it starts on or off. The table runs in the order of those pages.
+HushGram-Plus has 88 patches: HushTelegram's 81, listed first, and the seven added patches at the end of the table. Each description is the one Morphe Manager shows, and it says which page of HushTelegram settings holds the switch and whether it starts on or off. The table runs in the order of those pages.
 
 A few descriptions are behind the app. Since 0.0.20, `Save downloaded files` has a second switch under it, **Also save from chats that don't allow saving**, which starts off. With both on, files and songs from those chats get a copy too, and so does each photo and video you open or auto-download there, so only use it where the owner is fine with that. Secret chats always stay in Telegram, and so does self-destructing media unless **Also save view-once and timed media** is on as well. In ordinary chats, photos and videos still go through Save to Gallery. The **What to copy** row right under the main switch narrows the copies down to the kinds you tick: documents, music, photos, videos and voice messages. Below them, the **Gallery folder** row picks where Save to Gallery puts photos and videos on Android 10 and newer. Telegram's Pictures/Telegram and Movies/Telegram are the default, and you can switch to DCIM/Telegram or to DCIM/Telegram/Photos and DCIM/Telegram/Videos. Under **Keep Telegram's files in internal storage**, the **Folder in internal storage** row names the folder those files go in, like Internal storage/Plus. It's Telegram until you change it, and a new name takes a restart. `Keep videos muted on volume keys` has a **Start videos without sound** switch, off to start, that plays each video you open muted until you press a volume key. `Hide Premium, gifts and Stars` also takes Send a Gift out of the three-dot menu on profiles and channels. `Add Repeat to the message menu` has more switches than its four items now, one of them **Allow screenshots in chats that don't allow saving**, off to start.
 
@@ -149,6 +151,13 @@ These are set when you patch, so Pause can't turn them off. Only the first is in
 | `Use registered Maps API key` | Lets maps in your patched Telegram use a Google Maps key you registered. Leave the option empty to keep Telegram's key. It has no switch and isn't selected by default. Turn on Expert mode in Morphe Manager to pick it and enter your key. |
 | `HushTelegram icon and name` | Gives your patched Telegram HushTelegram's own home screen icon, with a themed version on Android 13 and up, and can change the name under it. Pick Telegram's own icon as the icon style to keep Telegram's icon and change only the name. An alternate icon picked in Telegram's settings keeps its own look. It isn't selected by default. Turn on Expert mode in Morphe Manager to pick it and name the app. Only patching again without it puts Telegram's icon back. |
 | `Black and white launch logo` | With AMOLED black on and your phone in dark mode, the launch screen shows Telegram's logo in white on black instead of the blue one. It follows the switch on Android 13 and up. When Android reopens a Telegram it closed in the background, it shows the black screen in dark mode even with the switch off, since nothing can run that early. It isn't selected by default, since it has Morphe rebuild Telegram's resources. Turn on Expert mode in Morphe Manager to pick it. |
+| `Unlock Premium` | Unlocks Telegram 13.4.6 local Premium entitlement gates and available Premium conveniences. |
+| `Clean App Packaging` | Removes build metadata, duplicate licenses, and root junk. It isn't selected by default. |
+| `Remove Extra Languages (Universal)` | Deletes translation folders for languages you do not keep. It isn't selected by default. |
+| `Shrink PNG Images` | Losslessly recompresses PNG images to save space. It isn't selected by default. |
+| `Shrink WebP Images` | Strips hidden EXIF, XMP, and color-profile metadata from WebP images. It isn't selected by default. |
+| `Zero Tracking Libraries` | Zeroes tracking, crash-reporting, and profiler native libraries in place. It isn't selected by default. |
+| `Strip Sensitive Permissions (Universal)` | Removes the privacy and hardware permissions you select. It isn't selected by default. |
 
 The Maps key is for the location picker. Make one in a Google Cloud project with the Maps SDK for Android turned on and restrict it to your package and your signing key's SHA-1. [Google's guide](https://developers.google.com/maps/documentation/android-sdk/get-api-key) has the steps.
 
@@ -231,6 +240,8 @@ Where things live:
 - `docs/` has the Telegram app reference and the ad and telemetry audits.
 
 ## Credits
+
+HushGram-Plus is a fork of [HushTelegram](https://github.com/SysAdminDoc/HushTelegram) by SysAdminDoc. Unlock Premium comes from [rahul9999xda/morphe-patches](https://github.com/rahul9999xda/morphe-patches) at `1c978d7`, and the six universal patches and their helpers come from [kveld9/kveld-morphe-patches](https://codeberg.org/kveld9/kveld-morphe-patches) at `24401dc`. HushTelegram's own credits follow.
 
 The Gradle build, the shared extension library (settings screen, diagnostics and pause), the bytecode helpers and the checks that apply every patch to real builds come from [HushThreads](https://github.com/SysAdminDoc/HushThreads) at `b141524`. Most of that reached HushThreads from [Hushfacebook](https://github.com/SysAdminDoc/Hushfacebook), and some from [Hushfeed](https://github.com/SysAdminDoc/hushfeed), [Andrew Liang's patches](https://github.com/andrewliang25/morphe-patches) and [FroggoMorphePatches](https://github.com/SapitoSucio/FroggoMorphePatches). It all grew from the patcher and patch template of [Morphe](https://github.com/MorpheApp) and [ReVanced](https://gitlab.com/ReVanced/revanced-patches).
 
