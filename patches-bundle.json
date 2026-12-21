@@ -3,6 +3,5 @@
   "description": "HushGram-Plus v0.0.29-plus.1 is a personal fork of HushTelegram v0.0.29. It targets Telegram 13.4.6, both telegram.org's build (org.telegram.messenger.web, version code 74219) and the Google Play build (org.telegram.messenger, version code 74211), and has 88 patches: HushTelegram's 81 plus Unlock Premium and six universal patches (Clean App Packaging, Remove Extra Languages (Universal), Shrink PNG Images, Shrink WebP Images, Zero Tracking Libraries and Strip Sensitive Permissions (Universal)). Unlock Premium is offered for the two Telegram 13.4.6 builds only, not Plus Messenger. The six universal patches start unselected. This is an unsigned personal build.",
   "download_url": "https://github.com/nprev917/HushGram-Plus/releases/download/v0.0.29-plus.1/patches-0.0.29.mpp",
   "signature_download_url": "",
-  "version": "0.0.29",
-  "public_key": ""
+  "version": "0.0.29"
 }
