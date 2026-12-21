@@ -1393,6 +1393,12 @@ public class PatchFamilyTest {
         }
     }
 
+    /** HushGram-Plus patches that only act at patch time and have no settings switch. */
+    private static final Set<String> PATCH_TIME_ONLY = new TreeSet<>(Arrays.asList(
+            "Unlock Premium", "Clean App Packaging", "Remove Extra Languages (Universal)",
+            "Shrink PNG Images", "Shrink WebP Images", "Zero Tracking Libraries",
+            "Strip Sensitive Permissions (Universal)"));
+
     /** The names are Morphe Manager's, so a report and the patch list say the same thing. */
     @Test
     public void everyRuntimePatchButTheSettingsEntryIsAFamily() throws Exception {
@@ -1431,6 +1437,10 @@ public class PatchFamilyTest {
                 assertFalse("a patch that rebuilds resources must be optional", patch.getBoolean("use"));
                 assertEquals(0, patch.getJSONArray("options").length());
                 assertTrue(patch.getJSONArray("dependencies").toString().contains("\"AMOLED black\""));
+            } else if (PATCH_TIME_ONLY.contains(name)) {
+                // HushGram-Plus: Unlock Premium and the six universal patches from kveld9 change the
+                // app only while it is patched. They add no code that runs later, so they have no
+                // switch in the settings screen and are not families.
             } else listed.add(patch.getString("name"));
         }
         assertTrue("the settings entry left the patch list", listed.remove("HushTelegram settings"));
